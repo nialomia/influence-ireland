@@ -153,7 +153,7 @@ export function CampaignDetail({ onBack }: CampaignDetailProps) {
       </div>
 
       {/* Apply CTA */}
-      <div className="absolute bottom-20 left-0 right-0 px-4 pb-2 bg-gradient-to-t from-[#F8FAFC] via-[#F8FAFC] pt-4">
+      <div className="absolute bottom-0 left-0 right-0 px-4 pb-6 bg-gradient-to-t from-[#F8FAFC] via-[#F8FAFC] pt-6">
         {applied ? (
           <div className="bg-[#DCFCE7] rounded-2xl py-4 px-6 text-center">
             <p className="text-[#16A34A] font-bold">Application Submitted! ✓</p>

@@ -154,7 +154,9 @@ export function AnalyticsScreen({ onNavigate, userType }: AnalyticsScreenProps) 
               <p className="text-[#111827] font-bold text-sm">{userType === "influencer" ? "Monthly Earnings" : "Monthly Spend"}</p>
               <p className="text-[#64748B] text-xs">Jan – Jun 2026</p>
             </div>
-            <span className="text-[#22C55E] text-sm font-bold">€1,240 this month</span>
+            <span className="text-[#22C55E] text-sm font-bold">
+              {userType === "influencer" ? "€1,240 this month" : "€3,500 this month"}
+            </span>
           </div>
           <ResponsiveContainer width="100%" height={120}>
             <BarChart data={barData} margin={{ top: 0, right: 0, left: -20, bottom: 0 }}>

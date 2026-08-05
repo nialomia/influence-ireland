@@ -51,6 +51,13 @@ const activeCampaigns = [
   { id: 2, brand: "Bulmers Ireland", task: "Filming in progress", daysLeft: 5, progress: 30, color: "#0A66FF" },
 ];
 
+function getGreeting() {
+  const h = new Date().getHours();
+  if (h < 12) return "Good morning";
+  if (h < 18) return "Good afternoon";
+  return "Good evening";
+}
+
 export function InfluencerDashboard({ onNavigate }: InfluencerDashboardProps) {
   return (
     <div className="h-full flex flex-col overflow-hidden bg-[#F8FAFC]">
@@ -58,7 +65,7 @@ export function InfluencerDashboard({ onNavigate }: InfluencerDashboardProps) {
       <div className="bg-gradient-to-br from-[#0A66FF] to-[#6B46FF] px-5 pt-3 pb-7">
         <div className="flex items-start justify-between mb-4">
           <div>
-            <p className="text-white/70 text-sm">Good morning</p>
+            <p className="text-white/70 text-sm">{getGreeting()}</p>
             <h2 className="text-white text-xl font-bold">Aoife 👋</h2>
           </div>
           <button

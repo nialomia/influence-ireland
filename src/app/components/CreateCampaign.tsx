@@ -7,6 +7,12 @@ interface CreateCampaignProps {
 
 const steps = ["Basics", "Creators", "Budget", "Review"];
 
+function canProceed(step: number, form: { title: string; description: string; category: string; platform: string; deliverables: string[] }): boolean {
+  if (step === 0) return form.title.trim().length > 1 && form.description.trim().length > 1 && form.category !== "" && form.platform !== "";
+  if (step === 1) return form.deliverables.length > 0;
+  return true;
+}
+
 export function CreateCampaign({ onBack }: CreateCampaignProps) {
   const [step, setStep] = useState(0);
   const [form, setForm] = useState({
@@ -351,7 +357,8 @@ export function CreateCampaign({ onBack }: CreateCampaignProps) {
             if (step < 3) setStep(step + 1);
             else setPublished(true);
           }}
-          className="w-full bg-[#0A66FF] text-white font-bold py-4 rounded-2xl flex items-center justify-center gap-2 text-[15px] shadow-xl shadow-[#0A66FF]/30 active:scale-[0.98] transition-all"
+          disabled={!canProceed(step, form)}
+          className="w-full bg-[#0A66FF] text-white font-bold py-4 rounded-2xl flex items-center justify-center gap-2 text-[15px] shadow-xl shadow-[#0A66FF]/30 active:scale-[0.98] transition-all disabled:opacity-40 disabled:shadow-none"
         >
           {step < 3 ? "Continue" : "Publish Campaign"}
           <ChevronRight size={18} />

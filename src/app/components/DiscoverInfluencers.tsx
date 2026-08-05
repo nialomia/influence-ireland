@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Search, SlidersHorizontal, LayoutGrid, List, MapPin, Star, BadgeCheck, X } from "lucide-react";
+import { Search, SlidersHorizontal, LayoutGrid, List, MapPin, TrendingUp, BadgeCheck, X } from "lucide-react";
 
 interface DiscoverInfluencersProps {
   onNavigate: (screen: string) => void;
@@ -140,7 +140,7 @@ export function DiscoverInfluencers({ onNavigate }: DiscoverInfluencersProps) {
                       </div>
                       <span className="text-[#64748B] text-[11px]">{c.followers} followers</span>
                       <div className="flex items-center gap-0.5">
-                        <Star size={10} className="text-[#22C55E]" />
+                        <TrendingUp size={10} className="text-[#22C55E]" />
                         <span className="text-[#64748B] text-[11px]">{c.engagement}</span>
                       </div>
                     </div>

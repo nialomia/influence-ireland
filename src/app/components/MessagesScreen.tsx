@@ -44,7 +44,7 @@ const conversations = [
   },
 ];
 
-const messages = [
+const initialMessages = [
   { id: 1, text: "Hi Aoife! We came across your profile and absolutely love your lifestyle content. We think you'd be a perfect fit for our Summer Hydration campaign.", sender: "other", time: "10:02 AM", read: true },
   { id: 2, text: "Hi! Thank you so much, that's really kind! I'd love to learn more about the campaign 😊", sender: "me", time: "10:15 AM", read: true },
   { id: 3, text: "We're looking for 4 Instagram posts and 2 TikToks over 6 weeks. Budget is €1,200 all in. Full creative control is yours.", sender: "other", time: "10:17 AM", read: true },
@@ -56,6 +56,7 @@ export function MessagesScreen({ onNavigate }: MessagesScreenProps) {
   const [view, setView] = useState<"list" | "chat">("list");
   const [activeConvo, setActiveConvo] = useState<typeof conversations[0] | null>(null);
   const [inputText, setInputText] = useState("");
+  const [chatMessages, setChatMessages] = useState(initialMessages);
 
   if (view === "chat" && activeConvo) {
     return (
@@ -93,7 +94,7 @@ export function MessagesScreen({ onNavigate }: MessagesScreenProps) {
               🔒 End-to-end encrypted · GDPR compliant
             </span>
           </div>
-          {messages.map((m) => (
+          {chatMessages.map((m) => (
             <div
               key={m.id}
               className={`flex ${m.sender === "me" ? "justify-end" : "justify-start"}`}
@@ -137,6 +138,14 @@ export function MessagesScreen({ onNavigate }: MessagesScreenProps) {
             />
           </div>
           <button
+            onClick={() => {
+              const text = inputText.trim();
+              if (!text) return;
+              const now = new Date();
+              const time = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+              setChatMessages((prev) => [...prev, { id: prev.length + 1, text, sender: "me", time, read: false }]);
+              setInputText("");
+            }}
             className={`w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0 mb-0.5 transition-all ${
               inputText.trim() ? "bg-[#0A66FF] shadow-lg shadow-[#0A66FF]/30" : "bg-[#F1F5F9]"
             }`}

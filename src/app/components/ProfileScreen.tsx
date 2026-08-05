@@ -1,4 +1,4 @@
-import { MapPin, Link, Instagram, BadgeCheck, Settings, Edit3, Users, TrendingUp, Heart } from "lucide-react";
+import { MapPin, Link, Instagram, Youtube, BadgeCheck, Settings, Edit3, Users, TrendingUp, Heart } from "lucide-react";
 
 interface ProfileScreenProps {
   onNavigate: (screen: string) => void;
@@ -112,7 +112,13 @@ export function ProfileScreen({ onNavigate }: ProfileScreenProps) {
             ].map(({ platform, handle, followers, color, bg }) => (
               <div key={platform} className="flex items-center gap-3 bg-[#F8FAFC] rounded-xl px-3 py-2.5">
                 <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ backgroundColor: bg }}>
-                  <Instagram size={16} style={{ color }} />
+                  {platform === "Instagram" && <Instagram size={16} style={{ color }} />}
+                  {platform === "TikTok" && (
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                      <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.75a8.19 8.19 0 004.79 1.52V6.83a4.85 4.85 0 01-1.02-.14z" fill={color}/>
+                    </svg>
+                  )}
+                  {platform === "YouTube" && <Youtube size={16} style={{ color }} />}
                 </div>
                 <div className="flex-1">
                   <p className="text-[#111827] text-sm font-semibold">{platform}</p>

@@ -15,6 +15,7 @@ const notifications = [
     desc: "We loved your proposal! Can we schedule a quick call?",
     time: "2 minutes ago",
     unread: true,
+    isToday: true,
   },
   {
     id: 2,
@@ -26,6 +27,7 @@ const notifications = [
     desc: "Avoca has invited you to apply for their Autumn 2026 campaign.",
     time: "1 hour ago",
     unread: true,
+    isToday: true,
   },
   {
     id: 3,
@@ -37,6 +39,7 @@ const notifications = [
     desc: "Bulmers Ireland has released your payment for the Summer Vibes campaign.",
     time: "3 hours ago",
     unread: true,
+    isToday: true,
   },
   {
     id: 4,
@@ -48,6 +51,7 @@ const notifications = [
     desc: "Brennan's Bread accepted your application. Check your messages to get started.",
     time: "Yesterday",
     unread: false,
+    isToday: false,
   },
   {
     id: 5,
@@ -59,6 +63,7 @@ const notifications = [
     desc: "Thanks for sending over your media kit! We'll review and be in touch.",
     time: "Yesterday",
     unread: false,
+    isToday: false,
   },
   {
     id: 6,
@@ -70,6 +75,7 @@ const notifications = [
     desc: "Your Brennan's Bread content is due in 2 days. Don't miss the deadline.",
     time: "2 days ago",
     unread: false,
+    isToday: false,
   },
 ];
 
@@ -103,7 +109,7 @@ export function NotificationsScreen({ onBack }: NotificationsScreenProps) {
           <p className="text-[#64748B] text-xs font-semibold uppercase tracking-wider">Today</p>
         </div>
 
-        {notifications.filter((n) => ["2 minutes ago", "1 hour ago", "3 hours ago"].includes(n.time)).map((n) => {
+        {notifications.filter((n) => n.isToday).map((n) => {
           const Icon = n.icon;
           return (
             <div
@@ -135,7 +141,7 @@ export function NotificationsScreen({ onBack }: NotificationsScreenProps) {
           <p className="text-[#64748B] text-xs font-semibold uppercase tracking-wider">Earlier</p>
         </div>
 
-        {notifications.filter((n) => !["2 minutes ago", "1 hour ago", "3 hours ago"].includes(n.time)).map((n) => {
+        {notifications.filter((n) => !n.isToday).map((n) => {
           const Icon = n.icon;
           return (
             <div
