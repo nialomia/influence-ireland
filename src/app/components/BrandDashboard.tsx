@@ -1,9 +1,5 @@
 import { Bell, TrendingUp, Users, Inbox, Plus, ChevronRight, Star, BarChart2, ArrowUpRight } from "lucide-react";
 
-interface BrandDashboardProps {
-  onNavigate: (screen: string) => void;
-}
-
 const myCampaigns = [
   {
     id: 1,
@@ -67,7 +63,12 @@ function getGreeting() {
   return "Good evening";
 }
 
-export function BrandDashboard({ onNavigate }: BrandDashboardProps) {
+interface BrandDashboardProps {
+  userName: string;
+  onNavigate: (screen: string) => void;
+}
+
+export function BrandDashboard({ userName, onNavigate }: BrandDashboardProps) {
   return (
     <div className="h-full flex flex-col overflow-hidden bg-[#F8FAFC]">
       {/* Gradient header */}
@@ -75,7 +76,7 @@ export function BrandDashboard({ onNavigate }: BrandDashboardProps) {
         <div className="flex items-start justify-between mb-4">
           <div>
             <p className="text-white/70 text-sm">{getGreeting()}</p>
-            <h2 className="text-white text-xl font-bold">Ballygowan 👋</h2>
+            <h2 className="text-white text-xl font-bold">{userName || "Ballygowan"} 👋</h2>
           </div>
           <button
             onClick={() => onNavigate("notifications")}

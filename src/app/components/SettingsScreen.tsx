@@ -2,13 +2,14 @@ import { useState } from "react";
 import { ArrowLeft, ChevronRight, Shield, Bell, Lock, CreditCard, HelpCircle, FileText, Download, Trash2, Eye, ToggleRight, User, LogOut } from "lucide-react";
 
 interface SettingsScreenProps {
+  userName: string;
   onBack: () => void;
   onNavigate: (screen: string) => void;
 }
 
 type SubScreen = "main" | "privacy" | "notifications" | "security" | "account";
 
-export function SettingsScreen({ onBack, onNavigate }: SettingsScreenProps) {
+export function SettingsScreen({ userName, onBack, onNavigate }: SettingsScreenProps) {
   const [subScreen, setSubScreen] = useState<SubScreen>("main");
   const [notifs, setNotifs] = useState({ campaigns: true, messages: true, payments: true, marketing: false });
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
@@ -163,11 +164,11 @@ export function SettingsScreen({ onBack, onNavigate }: SettingsScreenProps) {
         <div className="mx-4 mt-4 bg-white rounded-2xl p-4 border border-black/5 shadow-sm flex items-center gap-3 mb-4">
           <img
             src="https://images.unsplash.com/photo-1603217041431-9a99375beab0?w=100&h=100&fit=crop&auto=format"
-            alt="Aoife Kelly"
+            alt={userName || "Aoife Kelly"}
             className="w-14 h-14 rounded-2xl object-cover"
           />
           <div>
-            <p className="text-[#111827] font-bold">Aoife Kelly</p>
+            <p className="text-[#111827] font-bold">{userName || "Aoife Kelly"}</p>
             <p className="text-[#64748B] text-sm">aoife@example.ie</p>
             <span className="inline-flex items-center gap-1 bg-[#EFF6FF] text-[#0A66FF] text-[10px] font-bold px-2 py-0.5 rounded-full mt-1">
               ✓ Verified Creator

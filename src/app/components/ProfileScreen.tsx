@@ -1,6 +1,7 @@
 import { MapPin, Link, Instagram, Youtube, BadgeCheck, Settings, Edit3, Users, TrendingUp, Heart } from "lucide-react";
 
 interface ProfileScreenProps {
+  userName: string;
   onNavigate: (screen: string) => void;
 }
 
@@ -13,7 +14,7 @@ const gallery = [
   "https://images.unsplash.com/photo-1759393852314-59dc00faeed3?w=200&h=200&fit=crop&auto=format",
 ];
 
-export function ProfileScreen({ onNavigate }: ProfileScreenProps) {
+export function ProfileScreen({ userName, onNavigate }: ProfileScreenProps) {
   return (
     <div className="h-full flex flex-col bg-[#F8FAFC] overflow-hidden">
       <div className="flex-1 overflow-y-auto pb-24">
@@ -46,7 +47,7 @@ export function ProfileScreen({ onNavigate }: ProfileScreenProps) {
             <div className="relative">
               <img
                 src="https://images.unsplash.com/photo-1603217041431-9a99375beab0?w=200&h=200&fit=crop&auto=format"
-                alt="Aoife Kelly"
+                alt={userName || "Aoife Kelly"}
                 className="w-20 h-20 rounded-2xl object-cover border-4 border-white shadow-lg"
               />
               <div className="absolute -bottom-1 -right-1 bg-[#0A66FF] rounded-full p-1 border-2 border-white">
@@ -60,7 +61,7 @@ export function ProfileScreen({ onNavigate }: ProfileScreenProps) {
         <div className="pt-12 px-5 pb-4 bg-white border-b border-black/5">
           <div className="flex items-start justify-between">
             <div>
-              <h1 className="text-[#111827] text-xl font-bold">Aoife Kelly</h1>
+              <h1 className="text-[#111827] text-xl font-bold">{userName || "Aoife Kelly"}</h1>
               <div className="flex items-center gap-1.5 mt-0.5">
                 <MapPin size={13} className="text-[#64748B]" />
                 <span className="text-[#64748B] text-sm">Dublin, Ireland</span>

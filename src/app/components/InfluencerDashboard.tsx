@@ -1,6 +1,7 @@
 import { Bell, TrendingUp, MessageCircle, Briefcase, ChevronRight, Star, Clock, Zap } from "lucide-react";
 
 interface InfluencerDashboardProps {
+  userName: string;
   onNavigate: (screen: string) => void;
 }
 
@@ -58,7 +59,7 @@ function getGreeting() {
   return "Good evening";
 }
 
-export function InfluencerDashboard({ onNavigate }: InfluencerDashboardProps) {
+export function InfluencerDashboard({ userName, onNavigate }: InfluencerDashboardProps) {
   return (
     <div className="h-full flex flex-col overflow-hidden bg-[#F8FAFC]">
       {/* Gradient header */}
@@ -66,7 +67,7 @@ export function InfluencerDashboard({ onNavigate }: InfluencerDashboardProps) {
         <div className="flex items-start justify-between mb-4">
           <div>
             <p className="text-white/70 text-sm">{getGreeting()}</p>
-            <h2 className="text-white text-xl font-bold">Aoife 👋</h2>
+            <h2 className="text-white text-xl font-bold">{userName || "Aoife"} 👋</h2>
           </div>
           <button
             onClick={() => onNavigate("notifications")}

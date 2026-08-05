@@ -117,11 +117,13 @@ function BottomNav({ userType, screen, onNavigate }: BottomNavProps) {
 export default function App() {
   const [screen, setScreen] = useState<Screen>("splash");
   const [userType, setUserType] = useState<UserType>(null);
+  const [userName, setUserName] = useState("");
 
   const navigate = (s: Screen) => setScreen(s);
 
-  const handleRegisterComplete = (type: "influencer" | "brand") => {
+  const handleRegisterComplete = (type: "influencer" | "brand", name: string) => {
     setUserType(type);
+    setUserName(name);
     navigate(type === "influencer" ? "influencer-home" : "brand-home");
   };
 
@@ -146,6 +148,7 @@ export default function App() {
       case "influencer-home":
         return (
           <InfluencerDashboard
+            userName={userName}
             onNavigate={(s) => {
               if (s === "notifications") navigate("notifications");
               else if (s === "discover-campaigns") navigate("discover-campaigns");
@@ -157,6 +160,7 @@ export default function App() {
       case "brand-home":
         return (
           <BrandDashboard
+            userName={userName}
             onNavigate={(s) => {
               if (s === "notifications") navigate("notifications");
               else if (s === "create-campaign") navigate("create-campaign");
@@ -190,7 +194,7 @@ export default function App() {
       case "analytics":
         return <AnalyticsScreen onNavigate={navigate} userType={userType || "influencer"} />;
       case "influencer-profile":
-        return <ProfileScreen onNavigate={(s) => { if (s === "settings") navigate("settings"); }} />;
+        return <ProfileScreen userName={userName} onNavigate={(s) => { if (s === "settings") navigate("settings"); }} />;
       case "campaign-detail":
         return <CampaignDetail onBack={() => navigate(userType === "brand" ? "brand-home" : "influencer-home")} />;
       case "influencer-detail":
@@ -211,6 +215,7 @@ export default function App() {
       case "settings":
         return (
           <SettingsScreen
+            userName={userName}
             onBack={() => navigate(userType === "brand" ? "brand-home" : "influencer-profile")}
             onNavigate={navigate}
           />

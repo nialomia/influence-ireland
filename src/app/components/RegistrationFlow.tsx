@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { Camera, Building2, Chrome, Apple, ChevronRight, Check, ArrowLeft } from "lucide-react";
 
 interface RegistrationFlowProps {
-  onComplete: (userType: "influencer" | "brand") => void;
+  onComplete: (userType: "influencer" | "brand", name: string) => void;
 }
 
 export function RegistrationFlow({ onComplete }: RegistrationFlowProps) {
@@ -251,7 +251,7 @@ export function RegistrationFlow({ onComplete }: RegistrationFlowProps) {
         <button
           onClick={() => {
             if (step < 2) setStep(step + 1);
-            else if (userType) onComplete(userType);
+            else if (userType) onComplete(userType, name.trim());
           }}
           disabled={
             (step === 0 && !canProceedStep0) ||
